@@ -16,32 +16,32 @@ docs:
   rancher:
     enabled: true
     image: rancher-docs
-    tag: a3a33c4-e82e15e
+    tag: a3a33c4-d517b53
   rke2:
     enabled: true
     image: rke2-docs
-    tag: 202fba8-e82e15e
+    tag: 202fba8-d517b53
   k3s:
     enabled: true
     image: k3s-docs
-    tag: 7acbb09-e82e15e
+    tag: 7acbb09-d517b53
   longhorn:
     enabled: true
     image: longhorn-docs
-    tag: 35a4394-e82e15e
+    tag: 35a4394-d517b53
   fleet:
     enabled: true
     image: fleet-docs
-    tag: 1b43329-e82e15e
+    tag: 1b43329-d517b53
   kubewarden:
     enabled: true
     image: kubewarden-docs
-    tag: latest-e82e15e
+    tag: latest-d517b53
   harvester:
     enabled: true
     image: harvester-docs
-    tag: 8fd90f2-e82e15e
+    tag: 8fd90f2-d517b53
   rancherdesktop:
     enabled: true
     image: rancher-desktop-docs
-    tag: 3fb95ab-e82e15e
+    tag: 3fb95ab-d517b53

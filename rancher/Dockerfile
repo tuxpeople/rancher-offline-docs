@@ -26,7 +26,9 @@ RUN if [ "${BUILD_VERSION}" = "current" ]; then \
 # generate the static html
 RUN npm run build
 COPY postprocess-docusaurus.mjs /tmp/postprocess-docusaurus.mjs
-RUN OFFLINE_DOCS_ROOT_TARGET=rancher-manager node /tmp/postprocess-docusaurus.mjs build
+# Upstream rancher-manager.md uses slug: /; preserve the generated homepage.
+RUN node /tmp/postprocess-docusaurus.mjs build && \
+    grep -Fq 'id="__docusaurus"' build/index.html
 
 ###---------
 FROM cgr.dev/chainguard/nginx:latest@sha256:d239032a6d1b60f24b60dc3366fcd4130e27b1a8f6c0c112c234b88db09755b9 AS deploy

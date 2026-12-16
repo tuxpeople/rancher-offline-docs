@@ -46,10 +46,6 @@ addEventListener("click",e=>{const a=e.target.closest?.("a[href]");if(!a||e.defa
 })();
 </script>`;
 
-function redirectPage(target) {
-  return `<!doctype html><meta charset="utf-8"><script>location.replace(new URL(${JSON.stringify(target)},location.href.endsWith("/")?location.href:location.href+"/"))</script>`;
-}
-
 function patchWebpackRuntime(content) {
   const dynamicPublicPath =
     't.p=(()=>{try{return new URL("../../",document.currentScript.src).pathname}catch(e){return"/"}})()';
@@ -69,8 +65,4 @@ for (const file of files) {
     const content = await readFile(file, "utf8");
     await writeFile(file, patchWebpackRuntime(content));
   }
-}
-
-if (process.env.OFFLINE_DOCS_ROOT_TARGET) {
-  await writeFile(join(buildDir, "index.html"), redirectPage(process.env.OFFLINE_DOCS_ROOT_TARGET));
 }
